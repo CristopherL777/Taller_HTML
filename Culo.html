@@ -1,55 +1,60 @@
 <!DOCTYPE html> 
-<html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculadora">
+        <h1>Calculadora</h1>
+        
+        <input type="number" id="numero1" placeholder="Número 1">
+        <input type="number" id="numero2" placeholder="Número 2">
+        
+        <div class="resultado" id="resultado">Resultado: --</div>
+        
+        <div class="botones">
+            <button onclick="sumar()">+</button>
+            <button onclick="resta()">-</button>
+            <button onclick="multi()">*</button>
+            <button onclick="div()">/</button>
+        </div>
+    </div>
 
-    <title>Culo</title>
-    <body style="display: flex;; align-items: center; justify-content: center; padding: 20 px;gap: 20 px;">
-        <br><h1>Calculadora</h1></br>
-        <br><input type="number" id="numero1" aria-placeholder="Numero 1">
-        <br><input type="number" id="numero2" aria-placeholder="Numero 2">
-        <h2 id="resultado">Resultado: </h2>
+    <script>
+        function sumar() {
+            let numero1 = parseFloat(document.getElementById("numero1").value);
+            let numero2 = parseFloat(document.getElementById("numero2").value);
+            let resultado = numero1 + numero2;
+            document.getElementById("resultado").textContent = "Resultado: " + resultado;
+        }
 
-        <button onclick="sumar()">+</button>
-        <script>
-            function sumar(){
-                let numero1 = parseFloat(document.getElementById("numero1").value);
-                let numero2 = parseFloat(document.getElementById("numero2").value);
-                let resultado =numero1 + numero2;
+        function resta() {
+            let numero1 = parseFloat(document.getElementById("numero1").value);
+            let numero2 = parseFloat(document.getElementById("numero2").value);
+            let resultado = numero1 - numero2;
+            document.getElementById("resultado").textContent = "Resultado: " + resultado;
+        }
 
-                document.getElementById("resultado").textContent = "Resultado " + resultado;
+        function multi() {
+            let numero1 = parseFloat(document.getElementById("numero1").value);
+            let numero2 = parseFloat(document.getElementById("numero2").value);
+            let resultado = numero1 * numero2;
+            document.getElementById("resultado").textContent = "Resultado: " + resultado;
+        }
+
+        function div() {
+            let numero1 = parseFloat(document.getElementById("numero1").value);
+            let numero2 = parseFloat(document.getElementById("numero2").value);
+            if (numero2 === 0) {
+                document.getElementById("resultado").textContent = "Resultado: Error (div/0)";
+            } else {
+                let resultado = numero1 / numero2;
+                document.getElementById("resultado").textContent = "Resultado: " + resultado;
             }
-        </script>
-
-        <button onclick="Resta()">-</button>
-        <script>
-            function Resta(){
-                let numero1 = parseFloat(document.getElementById("numero1").value);
-                let numero2 = parseFloat(document.getElementById("numero2").value);
-                let resultado =numero1 - numero2;
-
-                document.getElementById("resultado").textContent = "Resultado " + resultado;
-            }
-        </script>
-
-        <button onclick="Multi()">*</button>
-        <script>
-            function Multi(){
-                let numero1 = parseFloat(document.getElementById("numero1").value);
-                let numero2 = parseFloat(document.getElementById("numero2").value);
-                let resultado =numero1 * numero2;
-
-                document.getElementById("resultado").textContent = "Resultado " + resultado;
-            }
-        </script>    
-        <button onclick="Div()">/</button>
-        <script>
-            function Div(){
-                let numero1 = parseFloat(document.getElementById("numero1").value);
-                let numero2 = parseFloat(document.getElementById("numero2").value);
-                let resultado =numero1 / numero2;
-                document.getElementById("resultado").textContent = "Resultado " + resultado;
-            }
-            
-        </script>
-    </body>
-
+        }
+    </script>
+</body>
 </html>
